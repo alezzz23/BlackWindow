@@ -1,0 +1,9 @@
+Mi proyecto se llama BlackWindow. Quiero crear una plataforma de inteligencia artificial inspirada en Venice.ai, pensada primero para usuarios de Venezuela y, más adelante, para otros países de Latinoamérica.
+
+La idea nace de dos cosas que quiero combinar en un mismo producto. La primera es el acceso en español a modelos de IA más abiertos, incluidos algunos que sus desarrolladores describen como uncensored porque están ajustados para rechazar menos solicitudes. La segunda es que una persona en Venezuela pueda pagar por ese acceso en bolívares o USDT y elegir cuánto quiere gastar.
+
+En la primera versión, el producto sería un chat de texto. El usuario entraría a BlackWindow y conversaría con la IA sin tener que buscar modelos, descargarlos ni configurar una GPU. BlackWindow se encargaría de elegir y operar los modelos. Estamos considerando modelos de pesos abiertos publicados en Hugging Face, como Dolphin. Todavía estamos evaluando cuál responde mejor en español y cuánto cuesta mantenerlo.
+
+El negocio tendría dos formas de cobro. Una persona que use el chat con frecuencia podría pagar una mensualidad con créditos incluidos. Quien lo use solo de vez en cuando podría comprar una recarga sin comprometerse a una suscripción. Los suscriptores también podrían recargar cuando agoten su saldo. Para los pagos estamos evaluando Venflow en bolívares y Binance Pay para USDT. Ambas integraciones siguen pendientes de confirmación.
+
+BlackWindow está en etapa de planificación. La apuesta es comprobar si la combinación de modelos más abiertos, una buena experiencia en español y pagos accesibles desde Venezuela es suficientemente valiosa para que la gente pague y vuelva. Empezaríamos con una beta pequeña para medir cuánto cuesta atender a cada usuario, qué modelo prefiere y si renueva o vuelve a recargar. Con esos datos definiríamos los precios definitivos y cuándo tendría sentido expandirnos.
