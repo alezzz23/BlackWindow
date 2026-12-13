@@ -86,7 +86,7 @@ export function BetaForm() {
         ref={sentRef}
         role="status"
         tabIndex={-1}
-        className="w-full text-sm text-white [text-shadow:_0_2px_6px_rgb(0_0_0_/_40%)] font-open-sans-custom outline-none"
+        className="w-full text-base text-white [text-shadow:_0_2px_6px_rgb(0_0_0_/_40%)] font-open-sans-custom outline-none"
       >
         {MESSAGES.sent}
       </div>
