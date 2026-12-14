@@ -8,6 +8,7 @@ import { Suspense } from "react"
 import { Instrument_Serif, Open_Sans } from "next/font/google"
 
 import { SITE } from "@/lib/site"
+import { getSiteUrl } from "@/lib/site-url"
 
 // Fuente variable: un solo archivo cubre todos los pesos (300–800) que usa el diseño.
 const openSans = Open_Sans({
@@ -24,24 +25,28 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 })
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE.url),
-  title: { default: SITE.title, template: `%s | ${SITE.name}` },
-  description: SITE.description,
-  applicationName: SITE.name,
-  openGraph: {
-    type: "website",
-    siteName: SITE.name,
-    locale: SITE.ogLocale,
-    title: SITE.title,
+export async function generateMetadata(): Promise<Metadata> {
+  const url = await getSiteUrl()
+
+  return {
+    metadataBase: new URL(url),
+    title: { default: SITE.title, template: `%s | ${SITE.name}` },
     description: SITE.description,
-    url: "/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE.title,
-    description: SITE.description,
-  },
+    applicationName: SITE.name,
+    openGraph: {
+      type: "website",
+      siteName: SITE.name,
+      locale: SITE.ogLocale,
+      title: SITE.title,
+      description: SITE.description,
+      url: "/",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: SITE.title,
+      description: SITE.description,
+    },
+  }
 }
 
 export const viewport: Viewport = {

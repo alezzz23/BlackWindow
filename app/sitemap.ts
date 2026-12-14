@@ -1,13 +1,16 @@
 import type { MetadataRoute } from "next"
 
-import { SITE } from "@/lib/site"
+import { getSiteUrl } from "@/lib/site-url"
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic"
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const url = await getSiteUrl()
   const lastModified = new Date()
 
   return [
-    { url: SITE.url, lastModified, changeFrequency: "monthly", priority: 1 },
-    { url: `${SITE.url}/que-ofrece`, lastModified, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${SITE.url}/como-pagas`, lastModified, changeFrequency: "monthly", priority: 0.6 },
+    { url, lastModified, changeFrequency: "monthly", priority: 1 },
+    { url: `${url}/que-ofrece`, lastModified, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${url}/como-pagas`, lastModified, changeFrequency: "monthly", priority: 0.6 },
   ]
 }
