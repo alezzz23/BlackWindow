@@ -1,3 +1,10 @@
+"use client"
+
+import { motion } from "framer-motion"
+
+import { cn } from "@/lib/utils"
+import { useIdleWave } from "@/hooks/use-idle-wave"
+
 const TERMS_SECTIONS = [
   {
     title: "1. Naturaleza de la beta",
@@ -22,19 +29,40 @@ const TERMS_SECTIONS = [
 ]
 
 export function TermsSection() {
+  const idleIndex = useIdleWave(TERMS_SECTIONS.length, 4000, 2200)
+
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-      {TERMS_SECTIONS.map((section, index) => (
-        <article
-          key={section.title}
-          className={`rounded-xl border border-white/15 bg-black/35 p-5 backdrop-blur-md transition-colors hover:border-white/25 ${
-            index === TERMS_SECTIONS.length - 1 ? "md:col-span-2" : ""
-          }`}
-        >
-          <h3 className="text-base font-semibold text-white font-open-sans-custom">{section.title}</h3>
-          <p className="mt-2 text-xs leading-relaxed text-gray-200 font-open-sans-custom md:text-sm">{section.body}</p>
-        </article>
-      ))}
+      {TERMS_SECTIONS.map((section, index) => {
+        const isIdleActive = idleIndex === index
+
+        return (
+          <motion.article
+            key={section.title}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.25 }}
+            transition={{ duration: 0.4, delay: index * 0.06, ease: "easeOut" }}
+            className={cn(
+              "rounded-xl border border-white/15 bg-black/35 p-5 backdrop-blur-md transition-all duration-500 hover:border-white/25 hover:bg-black/45",
+              index === TERMS_SECTIONS.length - 1 && "md:col-span-2",
+              isIdleActive && "border-white/35 bg-white/[0.09] -translate-y-0.5",
+            )}
+          >
+            <motion.h3
+              animate={{ x: isIdleActive ? 4 : 0 }}
+              whileHover={{ x: 4 }}
+              transition={{ type: "spring", stiffness: 240, damping: 20 }}
+              className="inline-block text-base font-semibold text-white font-open-sans-custom"
+            >
+              {section.title}
+            </motion.h3>
+            <p className="mt-2 text-xs leading-relaxed text-gray-200 font-open-sans-custom md:text-sm">
+              {section.body}
+            </p>
+          </motion.article>
+        )
+      })}
     </div>
   )
 }
