@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -178,7 +179,11 @@ export function BetaForm() {
           </div>
 
           <FieldDescription className="text-xs text-gray-300 [text-shadow:_0_2px_6px_rgb(0_0_0_/_40%)] font-open-sans-custom">
-            Usaremos estos datos solo para avisarte sobre la beta.
+            Usaremos estos datos solo para avisarte sobre la beta. Consulta nuestros{" "}
+            <Link href="/terminos" className="underline underline-offset-4 hover:text-white">
+              Términos y servicios
+            </Link>
+            .
           </FieldDescription>
         </div>
       </FieldGroup>

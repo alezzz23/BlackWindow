@@ -1,7 +1,8 @@
 "use client"
 
-import type React from "react"
-import { useEffect, useRef } from "react"
+import React, { useEffect, useRef, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import { ChevronRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -9,6 +10,8 @@ import { cn } from "@/lib/utils"
 const WHEEL_THRESHOLD = 10
 
 const LINE_HEIGHT_PX = 16
+
+const SECTION_LABELS = ["Inicio", "Qué ofrece", "Cómo pagas", "El proyecto", "Pedir acceso", "Términos"]
 
 /**
  * Contenedor horizontal con una sección por pantalla.
@@ -19,10 +22,32 @@ const LINE_HEIGHT_PX = 16
  */
 export function SectionScroller({ children, className }: { children: React.ReactNode; className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
+  const totalSections = React.Children.count(children)
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  const scrollToSection = (index: number) => {
+    const container = containerRef.current
+    if (!container) return
+
+    const width = container.offsetWidth
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    container.scrollTo({
+      left: index * width,
+      behavior: reduceMotion ? "auto" : "smooth",
+    })
+  }
 
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
+
+    const handleScroll = () => {
+      const width = container.offsetWidth
+      if (!width) return
+      const index = Math.round(container.scrollLeft / width)
+      setActiveIndex(Math.min(Math.max(index, 0), Math.max(totalSections - 1, 0)))
+    }
 
     const handleWheel = (event: WheelEvent) => {
       if (event.ctrlKey || event.metaKey) return
@@ -62,19 +87,79 @@ export function SectionScroller({ children, className }: { children: React.React
       })
     }
 
+    container.addEventListener("scroll", handleScroll, { passive: true })
     container.addEventListener("wheel", handleWheel, { passive: false })
-    return () => container.removeEventListener("wheel", handleWheel)
-  }, [])
+    handleScroll()
+
+    return () => {
+      container.removeEventListener("scroll", handleScroll)
+      container.removeEventListener("wheel", handleWheel)
+    }
+  }, [totalSections])
 
   return (
-    <div
-      ref={containerRef}
-      className={cn(
-        "relative z-10 flex h-app w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden no-scrollbar motion-safe:scroll-smooth",
-        className,
+    <>
+      <div
+        ref={containerRef}
+        className={cn(
+          "relative z-10 flex h-app w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden no-scrollbar motion-safe:scroll-smooth",
+          className,
+        )}
+      >
+        {children}
+      </div>
+
+      {/* Aviso sutil de deslizar en móvil (solo visible en la primera pantalla) */}
+      <AnimatePresence>
+        {activeIndex === 0 && totalSections > 1 && (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.3 }}
+            aria-hidden="true"
+            className="pointer-events-none fixed bottom-16 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 text-xs text-white/75 md:hidden font-open-sans-custom [text-shadow:_0_2px_8px_rgb(0_0_0_/_70%)]"
+          >
+            <span>Desliza</span>
+            <motion.span
+              animate={{ x: [0, 5, 0] }}
+              transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+              className="inline-flex"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+            </motion.span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Indicadores de sección abajo en el centro */}
+      {totalSections > 1 && (
+        <div
+          role="navigation"
+          aria-label="Secciones de la página"
+          className="fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3 py-2.5 backdrop-blur-md"
+        >
+          {Array.from({ length: totalSections }).map((_, index) => {
+            const isActive = index === activeIndex
+            const label = SECTION_LABELS[index] ?? `Sección ${index + 1}`
+
+            return (
+              <button
+                key={label}
+                type="button"
+                onClick={() => scrollToSection(index)}
+                aria-label={`Ir a ${label}`}
+                aria-current={isActive ? "step" : undefined}
+                title={label}
+                className={cn(
+                  "h-2 rounded-full transition-all duration-300 cursor-pointer",
+                  isActive ? "w-6 bg-white" : "w-2 bg-white/35 hover:bg-white/65",
+                )}
+              />
+            )
+          })}
+        </div>
       )}
-    >
-      {children}
-    </div>
+    </>
   )
 }

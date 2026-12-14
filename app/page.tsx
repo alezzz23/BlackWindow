@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { MessageSquareTextIcon, UsersIcon, WalletIcon } from "lucide-react"
 
+import { HeroTitle } from "@/components/hero-title"
 import { BetaForm } from "@/components/beta-form"
 import { DottedOverlay } from "@/components/dotted-overlay"
 import { FloatingNavbar } from "@/components/floating-navbar"
@@ -12,6 +13,7 @@ import { BentoPricing } from "@/components/ui/bento-pricing"
 import { ContactCard } from "@/components/ui/contact-card"
 import { Feature } from "@/components/ui/feature-with-advantages"
 import { ShinyButton } from "@/components/ui/shiny-button"
+import { TermsSection } from "@/components/ui/terms-section"
 import { SECTION_IDS } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -34,14 +36,7 @@ export default function Home() {
         <section id={SECTION_IDS.inicio} aria-labelledby="inicio-titulo" className={`${SECTION} flex py-28`}>
           <div className="m-auto w-full max-w-5xl">
             <div className="text-center px-0 leading-5">
-              <h1
-                id="inicio-titulo"
-                className="mb-8 text-balance text-5xl tracking-tight text-white [text-shadow:_0_4px_20px_rgb(0_0_0_/_60%)] md:text-6xl lg:text-8xl"
-              >
-                <span className="font-open-sans-custom not-italic">Abre.</span>{" "}
-                <span className="font-serif italic">Conversa.</span>{" "}
-                <span className="font-open-sans-custom not-italic">Recarga.</span>
-              </h1>
+              <HeroTitle />
 
               <p className="mb-8 mx-auto max-w-2xl text-pretty leading-relaxed text-gray-300 [text-shadow:_0_2px_10px_rgb(0_0_0_/_50%)] font-thin font-open-sans-custom tracking-wide leading-7 text-xl">
                 Estamos preparando la beta de un chat de IA en <span className="font-serif italic">español</span> con
@@ -63,7 +58,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id={SECTION_IDS.comoPagas} aria-labelledby="como-pagas-titulo" className={`${SECTION} pt-24 pb-20`}>
+        <section id={SECTION_IDS.comoPagas} aria-labelledby="como-pagas-titulo" className={`${SECTION} pt-24 pb-24`}>
           <DottedOverlay />
 
           <div className="relative z-10 mx-auto w-full max-w-5xl">
@@ -118,6 +113,19 @@ export default function Home() {
             >
               <BetaForm />
             </ContactCard>
+          </div>
+        </section>
+
+        <section id={SECTION_IDS.terminos} aria-labelledby="terminos-titulo" className={`${SECTION} pt-24 pb-24`}>
+          <DottedOverlay />
+
+          <div className="relative z-10 mx-auto w-full max-w-5xl">
+            <SectionHeading
+              id="terminos-titulo"
+              title="Términos y servicios"
+              description="Lineamientos provisionales para la lista de espera y la beta de BlackWindow."
+            />
+            <TermsSection />
           </div>
         </section>
       </SectionScroller>
