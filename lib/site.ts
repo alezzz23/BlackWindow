@@ -21,4 +21,5 @@ export const SECTION_IDS = {
   comoPagas: "como-pagas",
   proyecto: "proyecto",
   beta: "beta",
+  terminos: "terminos",
 } as const
