@@ -84,6 +84,19 @@ export default function Home() {
           </div>
         </section>
 
+        <section id={SECTION_IDS.terminos} aria-labelledby="terminos-titulo" className={`${SECTION} pt-24 pb-24`}>
+          <DottedOverlay />
+
+          <div className="relative z-10 mx-auto w-full max-w-5xl">
+            <SectionHeading
+              id="terminos-titulo"
+              title="Términos y servicios"
+              description="Lineamientos provisionales para la lista de espera y la beta de BlackWindow."
+            />
+            <TermsSection />
+          </div>
+        </section>
+
         <section id={SECTION_IDS.beta} aria-labelledby="beta-titulo" className={`${SECTION} pt-24 pb-20`}>
           <DottedOverlay />
 
@@ -113,19 +126,6 @@ export default function Home() {
             >
               <BetaForm />
             </ContactCard>
-          </div>
-        </section>
-
-        <section id={SECTION_IDS.terminos} aria-labelledby="terminos-titulo" className={`${SECTION} pt-24 pb-24`}>
-          <DottedOverlay />
-
-          <div className="relative z-10 mx-auto w-full max-w-5xl">
-            <SectionHeading
-              id="terminos-titulo"
-              title="Términos y servicios"
-              description="Lineamientos provisionales para la lista de espera y la beta de BlackWindow."
-            />
-            <TermsSection />
           </div>
         </section>
       </SectionScroller>

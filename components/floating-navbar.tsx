@@ -8,6 +8,7 @@ const LINKS = [
   { href: `/#${SECTION_IDS.comoPagas}`, label: "Cómo pagas" },
   { href: `/#${SECTION_IDS.proyecto}`, label: "El proyecto" },
   { href: `/#${SECTION_IDS.terminos}`, label: "Términos" },
+  { href: `/#${SECTION_IDS.beta}`, label: "Acceso beta" },
 ]
 
 const focusRing = "rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-transparent"

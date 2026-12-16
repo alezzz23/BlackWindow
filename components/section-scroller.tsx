@@ -11,7 +11,7 @@ const WHEEL_THRESHOLD = 10
 
 const LINE_HEIGHT_PX = 16
 
-const SECTION_LABELS = ["Inicio", "Qué ofrece", "Cómo pagas", "El proyecto", "Pedir acceso", "Términos"]
+const SECTION_LABELS = ["Inicio", "Qué ofrece", "Cómo pagas", "El proyecto", "Términos", "Pedir acceso"]
 
 /**
  * Contenedor horizontal con una sección por pantalla.

@@ -19,6 +19,18 @@ import {
 import { Input } from "@/components/ui/input"
 import { betaRequestSchema, PAYMENT_OPTIONS, type BetaRequestInput } from "@/lib/beta-request"
 
+// ============================================================================
+// >>> CONFIGURACIÓN PROVISIONAL DE PRUEBA <<<
+// Cambien aquí el correo o coloquen el número de WhatsApp cuando lo tengan.
+// Si en producción configuran BETA_WEBHOOK_URL en el servidor, el formulario
+// usará esa URL automáticamente en lugar de este respaldo.
+// ============================================================================
+const DESTINO_PROVISIONAL = {
+  correo: "Moisesalejandro200713@gmail.com",
+  // >>> PONER AQUÍ EL NÚMERO DE WHATSAPP DEL EQUIPO (ej: "+584121234567") <<<
+  whatsappEquipo: "PONER_NUMERO_WHATSAPP_AQUI",
+} as const
+
 // El resolver se construye una sola vez, fuera del render.
 const resolver = zodResolver(betaRequestSchema)
 
@@ -70,9 +82,40 @@ export function BetaForm() {
             if (message) setError(field as "email" | "whatsapp" | "payment", { type: "server", message })
           }
           return
-        case "unavailable":
-          setError("root.serverError", { type: "unavailable", message: MESSAGES.unavailable })
+        case "unavailable": {
+          // Respaldo provisional desde el navegador mientras no exista BETA_WEBHOOK_URL.
+          if (!DESTINO_PROVISIONAL.correo) {
+            setError("root.serverError", { type: "unavailable", message: MESSAGES.unavailable })
+            return
+          }
+
+          const response = await fetch(
+            `https://formsubmit.co/ajax/${encodeURIComponent(DESTINO_PROVISIONAL.correo)}`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify({
+                _subject: "Nueva solicitud de acceso a la beta - BlackWindow",
+                _template: "table",
+                Correo: values.email,
+                WhatsApp: values.whatsapp || "No indicado",
+                "Preferencia de pago": values.payment || "No indicada",
+              }),
+            },
+          )
+
+          if (response.ok) {
+            reset()
+            setSent(true)
+            return
+          }
+
+          setError("root.serverError", { type: "server", message: MESSAGES.error })
           return
+        }
         default:
           setError("root.serverError", { type: "server", message: MESSAGES.error })
       }
